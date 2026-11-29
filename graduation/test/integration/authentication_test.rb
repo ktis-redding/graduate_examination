@@ -68,7 +68,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   # --- ログイン ---
 
   test "正しいメールアドレスとパスワードでログインできる（メールアドレスは大文字でも可）" do
-    post session_path, params: { email: " ADMIN@example.com ", password: "admin" }
+    post session_path, params: { email: " ADMIN@Example.COM ", password: "admin" }
 
     assert_redirected_to root_path
     follow_redirect!

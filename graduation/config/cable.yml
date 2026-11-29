@@ -8,12 +8,6 @@ development:
 test:
   adapter: test
 
+# 本番の DB は1つだけのため Solid Cable 用の DB を用意しない。Action Cable はこのアプリでは使っていない。
 production:
-  adapter: solid_cable
-  connects_to:
-    database:
-      writing: cable
-  polling_interval: 0.1.seconds
-  message_retention: 1.day
-  writer_batch_size: 4
-  writer_batch_delay: 0.001.seconds
+  adapter: async

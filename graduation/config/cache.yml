@@ -11,6 +11,7 @@ development:
 test:
   <<: *default
 
+# 本番は config.cache_store = :memory_store（Solid Cache 用の DB は用意しない）。
+# Solid Cache に戻すときは、cache DB を用意して `database: cache` を戻す。
 production:
-  database: cache
   <<: *default

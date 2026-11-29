@@ -1,9 +1,26 @@
-# 開発用サンプルデータ（何度実行しても重複しない）
+# 初期データ（何度実行しても重複しない）
 #   bin/rails db:seed
-# 管理者ログイン: admin@example.com / admin
+#
+# 管理者 admin@example.com / admin を作る（開発・本番共通）。
+# サンプルデータは開発では常に、本番では SEED_SAMPLE_DATA=true のときだけ作る。
 
-admin = User.find_or_create_by!(email: "admin@example.com") { |u| u.name = "管理者" }
-admin.update!(password: "admin") if admin.password_digest.blank?
+admin_email = "admin@example.com"
+admin_password = "admin"
+
+unless User.exists?(email: admin_email)
+  # 以前の管理者（admin@example、または本番で ADMIN_EMAIL に設定した管理者）がいれば、
+  # 新しいメールアドレスとパスワードに変更して引き継ぐ（会議の参加・TODO の担当もそのまま）
+  old_emails = [ "admin@example", ENV["ADMIN_EMAIL"] ].compact_blank.map { |e| e.strip.downcase }
+  previous = User.where(email: old_emails).where.not(password_digest: nil).first
+  if previous
+    previous.update!(email: admin_email, password: admin_password)
+  else
+    User.create!(name: "管理者", email: admin_email, password: admin_password)
+  end
+end
+# 2回目以降のデプロイではパスワードを上書きしない（画面で変更したパスワードを保つ）
+
+return if Rails.env.production? && ENV["SEED_SAMPLE_DATA"] != "true"
 
 members = [
   [ "田中 美咲", "misaki.tanaka" ], [ "佐藤 健太", "kenta.sato" ], [ "鈴木 葵", "aoi.suzuki" ],

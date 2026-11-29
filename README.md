@@ -201,13 +201,15 @@ cd graduation
 docker compose up -d --build   # 初回は DB の作成・マイグレーション・サンプルデータの投入まで自動で行う
 ```
 
-ブラウザで <http://localhost:3000> を開き、次のアカウントでログインします（開発用のサンプルデータ）。
+ブラウザで <http://localhost:3000> を開き、次の管理者アカウントでログインします（開発環境・本番環境 共通）。
 
 | メールアドレス | パスワード |
 |---|---|
 | admin@example.com | admin |
 
-本番環境に公開する前に、パスワード変更画面から推測されにくいパスワードに変更してください。
+ログインできるのはこの管理者だけです（サンプルのメンバーはパスワードを持たないため、ログインできません）。メールアドレスは大文字・小文字を区別せず、前後の空白も無視します。
+
+このアカウントは公開されているため、公開先を誰でも操作できます。必要に応じてパスワード変更画面から変更してください（変更したパスワードは、次のデプロイで元に戻りません）。
 
 ### よく使うコマンド
 
@@ -241,6 +243,21 @@ PR を出すたび（と `main` への push）に `.github/workflows/ci.yml` が
 | Test (Rails) | PostgreSQL 19 を起動して Rails のテスト |
 | Test (JavaScript) | Vitest。カバレッジをジョブのサマリーに表で表示し、HTML レポートを Artifacts に保存 |
 | Security scan | Brakeman・bundler-audit・importmap audit |
+
+## デプロイ（Render）
+
+リポジトリ直下の `render.yaml`（Blueprint）で、Web サービスと PostgreSQL 18 をまとめて作成します。
+
+1. Render のダッシュボードで **New → Blueprint** を選び、このリポジトリとデプロイするブランチを選ぶ
+2. 内容を確認して作成する
+3. デプロイが終わったら、表示された URL（`https://〜.onrender.com`）を開き、`admin@example.com` ／ `admin` でログインする
+
+- 起動時に `bin/render-start` が `db:prepare`（DB の作成・スキーマの読み込み）と `db:seed`（管理者の作成）を実行してからサーバーを起動します
+- 管理者 `admin@example.com` ／ `admin` は `db:seed` が作ります。以前の管理者（`admin@example`、または Render で `ADMIN_EMAIL` に入力した管理者）が残っている場合は、このメールアドレスとパスワードに変更して引き継ぎます
+- 画面で変更したパスワードは、次のデプロイで `admin` に戻りません
+- サンプルデータ（会議・メンバー・TODO）は `SEED_SAMPLE_DATA=true` のときだけ作ります
+- `SECRET_KEY_BASE` は Render が生成するため、`config/master.key` を登録する必要はありません
+- 本番の DB は1つだけのため、キャッシュ・ジョブ・Action Cable はメモリ上で処理します（このアプリでは未使用）
 
 ## 設計
 
