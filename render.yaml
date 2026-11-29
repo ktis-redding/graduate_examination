@@ -21,7 +21,7 @@ services:
     rootDir: graduation # Rails アプリはリポジトリ直下ではなく graduation/ にある
     dockerfilePath: ./Dockerfile # 本番用（Dockerfile.dev ではない）
     # DB の準備 → 初期データ（管理者）→ Puma を Render が指定するポート（PORT）で起動
-    dockerCommand: bash -c "./bin/rails db:prepare && ./bin/rails db:seed && exec ./bin/rails server"
+    dockerCommand: ./bin/render-start
     plan: free # 無料プランは一定時間アクセスがないと停止し、次のアクセスで起動に時間がかかる
     region: singapore
     healthCheckPath: /up

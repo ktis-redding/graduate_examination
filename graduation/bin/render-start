@@ -1,0 +1,6 @@
+#!/bin/bash -e
+# Render の起動コマンド（render.yaml の dockerCommand）。
+# DB の作成・マイグレーション → seed（何度実行しても重複しない）→ サーバー起動。
+./bin/rails db:prepare
+./bin/rails db:seed
+exec ./bin/rails server
