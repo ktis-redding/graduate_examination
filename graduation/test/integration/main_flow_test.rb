@@ -10,7 +10,7 @@ class MainFlowTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_select "h1", "管理者ログイン"
 
-    post session_path, params: { email: "admin@example.com", password: "admin" }
+    post session_path, params: { email: "admin@example", password: "admin" }
     follow_redirect!
     assert_select "h1", "会議一覧"
     assert_select ".msg", "ログインしました。"

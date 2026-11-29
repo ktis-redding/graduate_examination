@@ -8,7 +8,7 @@
 docker compose up -d --build
 ```
 
-<http://localhost:3000> を開き、`admin@example.com` ／ `admin` でログインします。
+<http://localhost:3000> を開き、`admin@example` ／ `admin` でログインします。
 
 ## テスト・Lint
 

@@ -68,7 +68,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   # --- ログイン ---
 
   test "正しいメールアドレスとパスワードでログインできる（メールアドレスは大文字でも可）" do
-    post session_path, params: { email: " ADMIN@example.com ", password: "admin" }
+    post session_path, params: { email: " ADMIN@Example ", password: "admin" }
 
     assert_redirected_to root_path
     follow_redirect!
@@ -76,7 +76,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   test "パスワードが違うとログインできない" do
-    post session_path, params: { email: "admin@example.com", password: "wrong" }
+    post session_path, params: { email: "admin@example", password: "wrong" }
 
     assert_response :unprocessable_entity
     assert_select ".msg.alert", "メールアドレスまたはパスワードが正しくありません。"
@@ -105,7 +105,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
     delete session_path
 
-    post session_path, params: { email: "admin@example.com", password: "admin" }
+    post session_path, params: { email: "admin@example", password: "admin" }
     assert_response :unprocessable_entity
     sign_in_as users(:admin), password: "newpass"
   end

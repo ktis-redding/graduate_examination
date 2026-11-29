@@ -1,25 +1,26 @@
 # 初期データ（何度実行しても重複しない）
 #   bin/rails db:seed
 #
-# 開発: 管理者 admin@example.com / admin とサンプルデータを作る
-# 本番: 管理者は環境変数 ADMIN_EMAIL / ADMIN_PASSWORD から作る（固定のパスワードは使わない）。
-#       サンプルデータは SEED_SAMPLE_DATA=true のときだけ作る。
+# 管理者 admin@example / admin を作る（開発・本番共通）。
+# サンプルデータは開発では常に、本番では SEED_SAMPLE_DATA=true のときだけ作る。
 
-if Rails.env.production?
-  email = ENV["ADMIN_EMAIL"].to_s.strip
-  password = ENV["ADMIN_PASSWORD"].to_s
-  if email.empty? || password.length < 8
-    warn "[seeds] ADMIN_EMAIL と ADMIN_PASSWORD（8文字以上）が設定されていないため、管理者を作成しません。"
+admin_email = "admin@example"
+admin_password = "admin"
+
+unless User.exists?(email: admin_email)
+  # 以前の管理者（admin@example.com、または本番で ADMIN_EMAIL に設定した管理者）がいれば、
+  # 新しいメールアドレスとパスワードに変更して引き継ぐ（会議の参加・TODO の担当もそのまま）
+  old_emails = [ "admin@example.com", ENV["ADMIN_EMAIL"] ].compact_blank.map { |e| e.strip.downcase }
+  previous = User.where(email: old_emails).where.not(password_digest: nil).first
+  if previous
+    previous.update!(email: admin_email, password: admin_password)
   else
-    admin = User.find_or_create_by!(email: email) { |u| u.name = "管理者" }
-    # 2回目以降のデプロイでは上書きしない（画面で変更したパスワードを保つ）
-    admin.update!(password: password) if admin.password_digest.blank?
+    User.create!(name: "管理者", email: admin_email, password: admin_password)
   end
-  return unless ENV["SEED_SAMPLE_DATA"] == "true"
-else
-  admin = User.find_or_create_by!(email: "admin@example.com") { |u| u.name = "管理者" }
-  admin.update!(password: "admin") if admin.password_digest.blank?
 end
+# 2回目以降のデプロイではパスワードを上書きしない（画面で変更したパスワードを保つ）
+
+return if Rails.env.production? && ENV["SEED_SAMPLE_DATA"] != "true"
 
 members = [
   [ "田中 美咲", "misaki.tanaka" ], [ "佐藤 健太", "kenta.sato" ], [ "鈴木 葵", "aoi.suzuki" ],

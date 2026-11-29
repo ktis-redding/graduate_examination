@@ -2,9 +2,7 @@
 # Render のダッシュボードで「New → Blueprint」からこのリポジトリを選ぶと、
 # Web サービスと PostgreSQL がまとめて作成される。
 #
-# 作成時にダッシュボードで入力する値（sync: false）
-#   ADMIN_EMAIL     管理者のログイン用メールアドレス
-#   ADMIN_PASSWORD  管理者のパスワード（8文字以上。初回だけ使い、以降は画面のパスワード変更で変える）
+# 管理者は db:seed が admin@example / admin で作成する（db/seeds.rb）。
 
 databases:
   - name: graduation-db
@@ -37,7 +35,3 @@ services:
         value: "true"
       - key: SEED_SAMPLE_DATA # 動作確認用のサンプル会議・メンバー・TODO を作る。不要なら "false"
         value: "true"
-      - key: ADMIN_EMAIL
-        sync: false
-      - key: ADMIN_PASSWORD
-        sync: false
