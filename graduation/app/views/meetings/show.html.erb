@@ -1,0 +1,17 @@
+<%# 会議画面（TODO ボード）。データは TodoBoard（@board）、各部品は partial に分けている %>
+<% content_for :title, @meeting.title %>
+<main>
+  <%= render "shared/flash" %>
+  <%= link_to "← 会議一覧へ戻る", meetings_path, class: "lk" %>
+  <%= render "meetings/header", meeting: @meeting %>
+
+  <div class="ly" style="margin-top:12px">
+    <section>
+      <%= render "meetings/info", meeting: @meeting %>
+      <%= render "todos/tabs", board: @board %>
+      <%= render "todos/filters", board: @board %>
+      <%= render "todos/table", board: @board %>
+    </section>
+    <%= render "participations/sidebar", meeting: @meeting, participations: @board.participations %>
+  </div>
+</main>

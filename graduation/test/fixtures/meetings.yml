@@ -1,0 +1,9 @@
+teirei:
+  title: プロダクト定例
+  description: 開発の進捗と、今週の優先事項を確認します。
+  held_on: <%= Date.current - 2 %>
+
+review:
+  title: デザインレビュー
+  description: 新機能の体験と画面デザインをレビューします。
+  held_on: <%= Date.current - 5 %>

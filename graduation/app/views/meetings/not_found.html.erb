@@ -1,0 +1,11 @@
+<% content_for :title, "会議が見つかりません" %>
+<main style="text-align:center;padding-top:64px">
+  <p style="font-size:64px;font-weight:700;color:var(--ac);margin:0">404</p>
+  <h1>会議が見つかりません</h1>
+  <% if @missing_id %>
+    <p><b>会議ID「<%= @missing_id %>」</b>の会議は存在しません。</p>
+  <% end %>
+  <p class="sub">会議が削除されたか、会議IDが正しくない可能性があります。<br>会議一覧から、目的の会議をもう一度お探しください。</p>
+  <p><%= link_to "会議一覧へ戻る", meetings_path, class: "btn pr" %></p>
+  <p class="sub">お困りの場合は、チームの管理者にお問い合わせください。</p>
+</main>

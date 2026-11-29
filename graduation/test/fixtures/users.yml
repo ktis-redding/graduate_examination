@@ -1,0 +1,18 @@
+# ログインできるのは admin だけ（パスワード: admin）
+admin:
+  name: 管理者
+  email: admin@example.com
+  password_digest: <%= BCrypt::Password.create("admin", cost: BCrypt::Engine::MIN_COST) %>
+
+tanaka:
+  name: 田中 美咲
+  email: misaki.tanaka@example.com
+
+sato:
+  name: 佐藤 健太
+  email: kenta.sato@example.com
+
+# どの会議にも参加していないメンバー（削除・参加者追加のテスト用）
+suzuki:
+  name: 鈴木 葵
+  email: aoi.suzuki@example.com

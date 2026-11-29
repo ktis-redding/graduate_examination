@@ -1,0 +1,7 @@
+<%# 会議一覧のカード1枚 %>
+<article class="box card">
+  <span class="sub"><span class="tag">ID: <%= meeting.id %></span> <%= l meeting.held_on %></span>
+  <h3><%= meeting.title %></h3>
+  <p class="sub"><%= meeting.description %></p>
+  <%= link_to "TODOを開く →", meeting, class: "lk", style: "margin-top:auto", "aria-label": "#{meeting.title}のTODOを開く" %>
+</article>

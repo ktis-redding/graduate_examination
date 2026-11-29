@@ -1,0 +1,15 @@
+<% content_for :title, "ログイン" %>
+<main class="narrow">
+  <h1 style="margin-top:48px">管理者ログイン</h1>
+  <%= render "shared/flash" %>
+  <%= form_with url: session_path, class: "box form", style: "margin-top:16px" do |f| %>
+    <%= f.label :email, "メールアドレス", class: "fl", style: "margin-top:0" %>
+    <%= f.email_field :email, value: params[:email], autocomplete: "username", required: true %>
+    <%= f.label :password, "パスワード", class: "fl" %>
+    <%= f.password_field :password, autocomplete: "current-password", required: true %>
+    <p style="margin-top:16px"><%= f.submit "ログイン", class: "pr", style: "width:100%" %></p>
+    <% if Rails.env.development? %>
+      <p class="sub">開発用アカウント：admin@example.com ／ admin</p>
+    <% end %>
+  <% end %>
+</main>

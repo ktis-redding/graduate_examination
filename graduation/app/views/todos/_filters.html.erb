@@ -1,0 +1,8 @@
+<%# TODO の内容・担当者での絞り込み %>
+<%= form_with url: meeting_path(board.meeting), method: :get, class: "row" do |f| %>
+  <%= f.hidden_field :tab, value: board.tab %>
+  <%= f.search_field :q, value: board.query, placeholder: "TODOの内容で検索", "aria-label": "TODOの内容で検索", style: "flex:1 1 200px" %>
+  <%= f.select :user_id, options_from_collection_for_select(board.participants, :id, :name, board.user_id),
+        { include_blank: "担当者：すべて" }, "aria-label": "担当者で絞り込み" %>
+  <%= f.submit "絞り込む", name: nil %>
+<% end %>

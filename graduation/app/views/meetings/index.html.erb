@@ -1,0 +1,28 @@
+<%# 会議一覧。データは MeetingSearch（@search）、カード1枚は meetings/_meeting %>
+<% content_for :title, "会議一覧" %>
+<% meetings = @search.results %>
+<main>
+  <%= render "shared/flash" %>
+  <p class="eb">WORKSPACE</p>
+  <div class="row bt">
+    <div>
+      <h1>会議一覧</h1>
+      <p class="sub">会議の決定事項を、チームの次のアクションへ。</p>
+    </div>
+    <%= link_to "＋ 会議を作成", new_meeting_path, class: "btn pr" %>
+  </div>
+
+  <%= render "shared/search_form", url: meetings_path, query: @search.query, placeholder: "会議名・会議IDで検索" %>
+
+  <div class="row bt">
+    <b>すべての会議 <%= meetings.size %></b>
+    <span class="sub">最終更新が新しい順</span>
+  </div>
+
+  <% if meetings.any? %>
+    <div class="grid"><%= render meetings %></div>
+  <% else %>
+    <p class="sub" style="margin:16px 0">該当する会議はありません。</p>
+  <% end %>
+  <p class="sub">会議を選択すると、TODO・担当者・参加者をまとめて確認できます。</p>
+</main>

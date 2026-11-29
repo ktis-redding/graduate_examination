@@ -1,0 +1,14 @@
+<%= form_with model: meeting, class: "box form", style: "margin-top:16px" do |f| %>
+  <%= render "shared/errors", record: meeting %>
+  <%= f.label :title, "会議名 *", class: "fl", style: "margin-top:0" %>
+  <%= f.text_field :title, maxlength: 100, required: true %>
+  <%= f.label :held_on, "開催日 *", class: "fl" %>
+  <%= f.date_field :held_on, required: true %>
+  <%= f.label :description, "概要", class: "fl" %>
+  <%= f.text_area :description, rows: 3 %>
+  <p class="sub" style="margin-top:12px">* 必須項目</p>
+  <div class="row" style="justify-content:flex-end;margin-top:8px">
+    <%= link_to "キャンセル", meeting.persisted? ? meeting_path(meeting) : meetings_path, class: "btn" %>
+    <%= f.submit meeting.persisted? ? "保存する" : "作成する", class: "pr" %>
+  </div>
+<% end %>

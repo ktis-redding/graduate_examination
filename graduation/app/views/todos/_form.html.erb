@@ -1,0 +1,21 @@
+<% if participants.empty? %>
+  <div class="box" style="margin-top:16px">
+    <p class="sub">先に、参加者を追加してください。</p>
+    <%= link_to "参加者を追加", new_meeting_participation_path(meeting), class: "btn pr" %>
+  </div>
+<% else %>
+  <%= form_with model: [ meeting, todo ], class: "box form", style: "margin-top:16px" do |f| %>
+    <%= render "shared/errors", record: todo %>
+    <%= f.label :title, "TODOの内容 *", class: "fl", style: "margin-top:0" %>
+    <%= f.text_field :title, maxlength: 200, required: true %>
+    <%= f.label :user_id, "担当者 *", class: "fl" %>
+    <%= f.collection_select :user_id, participants, :id, :name, {}, required: true %>
+    <%= f.label :due_on, "期限", class: "fl" %>
+    <%= f.date_field :due_on %>
+    <p class="sub" style="margin-top:12px">* 必須項目</p>
+    <div class="row" style="justify-content:flex-end;margin-top:8px">
+      <%= link_to "キャンセル", meeting_path(meeting), class: "btn" %>
+      <%= f.submit todo.persisted? ? "保存する" : "追加する", class: "pr" %>
+    </div>
+  <% end %>
+<% end %>

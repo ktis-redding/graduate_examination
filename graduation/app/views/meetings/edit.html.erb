@@ -1,0 +1,6 @@
+<% content_for :title, "会議を編集" %>
+<main class="narrow">
+  <%= link_to "← 会議に戻る", meeting_path(@meeting), class: "lk" %>
+  <h1>会議を編集</h1>
+  <%= render "form", meeting: @meeting %>
+</main>

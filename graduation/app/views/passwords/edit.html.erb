@@ -1,0 +1,18 @@
+<% content_for :title, "パスワード変更" %>
+<main class="narrow">
+  <%= link_to "← 会議一覧へ戻る", meetings_path, class: "lk" %>
+  <h1>パスワード変更</h1>
+  <%= render "shared/flash" %>
+  <%= form_with url: password_path, method: :patch, class: "box form", style: "margin-top:16px" do |f| %>
+    <%= f.label :current_password, "現在のパスワード *", class: "fl", style: "margin-top:0" %>
+    <%= f.password_field :current_password, autocomplete: "current-password", required: true %>
+    <%= f.label :password, "新しいパスワード *（4文字以上）", class: "fl" %>
+    <%= f.password_field :password, autocomplete: "new-password", required: true, minlength: 4 %>
+    <%= f.label :password_confirmation, "新しいパスワード（確認） *", class: "fl" %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", required: true %>
+    <div class="row" style="justify-content:flex-end;margin-top:16px">
+      <%= link_to "キャンセル", meetings_path, class: "btn" %>
+      <%= f.submit "変更する", class: "pr" %>
+    </div>
+  <% end %>
+</main>

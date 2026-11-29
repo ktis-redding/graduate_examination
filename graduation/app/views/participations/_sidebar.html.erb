@@ -1,0 +1,10 @@
+<%# 会議画面の右側：参加者の一覧と追加（1人分は participations/_participation） %>
+<aside class="box" aria-label="参加者">
+  <h2>参加者</h2>
+  <p class="sub">この会議に参加しているメンバー</p>
+  <%= link_to "参加者を追加", new_meeting_participation_path(meeting), class: "btn", style: "width:100%;margin:8px 0" %>
+  <ul class="pl">
+    <%= render partial: "participations/participation", collection: participations, locals: { meeting: meeting } %>
+  </ul>
+  <%= link_to "メンバー管理へ →", users_path, class: "lk" %>
+</aside>

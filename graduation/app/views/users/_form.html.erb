@@ -1,0 +1,12 @@
+<%= form_with model: user, class: "box form", style: "margin-top:16px" do |f| %>
+  <%= render "shared/errors", record: user %>
+  <%= f.label :name, "名前 *", class: "fl", style: "margin-top:0" %>
+  <%= f.text_field :name, maxlength: 50, required: true %>
+  <%= f.label :email, "メールアドレス *", class: "fl" %>
+  <%= f.email_field :email, required: true %>
+  <p class="sub" style="margin-top:12px">* 必須項目</p>
+  <div class="row" style="justify-content:flex-end;margin-top:8px">
+    <%= link_to "キャンセル", users_path, class: "btn" %>
+    <%= f.submit user.persisted? ? "保存する" : "追加する", class: "pr" %>
+  </div>
+<% end %>

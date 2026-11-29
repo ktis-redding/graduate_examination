@@ -1,0 +1,8 @@
+<%# 会議画面の見出し：会議名・概要・TODO追加ボタン %>
+<div class="row bt">
+  <div>
+    <h1><%= meeting.title %></h1>
+    <p class="sub"><%= meeting.description %></p>
+  </div>
+  <%= link_to "＋ TODOを追加", new_meeting_todo_path(meeting), class: "btn pr" %>
+</div>

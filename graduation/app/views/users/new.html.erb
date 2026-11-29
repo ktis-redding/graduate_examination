@@ -1,0 +1,6 @@
+<% content_for :title, "メンバーを追加" %>
+<main class="narrow">
+  <%= link_to "← メンバー管理へ戻る", users_path, class: "lk" %>
+  <h1>メンバーを追加</h1>
+  <%= render "form", user: @user %>
+</main>
