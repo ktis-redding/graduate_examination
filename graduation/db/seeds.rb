@@ -1,9 +1,25 @@
-# 開発用サンプルデータ（何度実行しても重複しない）
+# 初期データ（何度実行しても重複しない）
 #   bin/rails db:seed
-# 管理者ログイン: admin@example.com / admin
+#
+# 開発: 管理者 admin@example.com / admin とサンプルデータを作る
+# 本番: 管理者は環境変数 ADMIN_EMAIL / ADMIN_PASSWORD から作る（固定のパスワードは使わない）。
+#       サンプルデータは SEED_SAMPLE_DATA=true のときだけ作る。
 
-admin = User.find_or_create_by!(email: "admin@example.com") { |u| u.name = "管理者" }
-admin.update!(password: "admin") if admin.password_digest.blank?
+if Rails.env.production?
+  email = ENV["ADMIN_EMAIL"].to_s.strip
+  password = ENV["ADMIN_PASSWORD"].to_s
+  if email.empty? || password.length < 8
+    warn "[seeds] ADMIN_EMAIL と ADMIN_PASSWORD（8文字以上）が設定されていないため、管理者を作成しません。"
+  else
+    admin = User.find_or_create_by!(email: email) { |u| u.name = "管理者" }
+    # 2回目以降のデプロイでは上書きしない（画面で変更したパスワードを保つ）
+    admin.update!(password: password) if admin.password_digest.blank?
+  end
+  return unless ENV["SEED_SAMPLE_DATA"] == "true"
+else
+  admin = User.find_or_create_by!(email: "admin@example.com") { |u| u.name = "管理者" }
+  admin.update!(password: "admin") if admin.password_digest.blank?
+end
 
 members = [
   [ "田中 美咲", "misaki.tanaka" ], [ "佐藤 健太", "kenta.sato" ], [ "鈴木 葵", "aoi.suzuki" ],

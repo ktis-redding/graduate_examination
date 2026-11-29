@@ -1,0 +1,43 @@
+# Render の Blueprint（https://render.com/docs/blueprint-spec）
+# Render のダッシュボードで「New → Blueprint」からこのリポジトリを選ぶと、
+# Web サービスと PostgreSQL がまとめて作成される。
+#
+# 作成時にダッシュボードで入力する値（sync: false）
+#   ADMIN_EMAIL     管理者のログイン用メールアドレス
+#   ADMIN_PASSWORD  管理者のパスワード（8文字以上。初回だけ使い、以降は画面のパスワード変更で変える）
+
+databases:
+  - name: graduation-db
+    databaseName: graduation_production
+    user: graduation
+    plan: free # 無料プランは作成から一定期間で失効する。続けて使う場合は有料プランへ変更する
+    region: singapore
+    postgresMajorVersion: "18" # Render の最新版（開発環境は 19。db/structure.sql は 18 でも読み込めることを確認済み）
+
+services:
+  - type: web
+    name: graduation
+    runtime: docker
+    rootDir: graduation # Rails アプリはリポジトリ直下ではなく graduation/ にある
+    dockerfilePath: ./Dockerfile # 本番用（Dockerfile.dev ではない）
+    # DB の準備 → 初期データ（管理者）→ Puma を Render が指定するポート（PORT）で起動
+    dockerCommand: bash -c "./bin/rails db:prepare && ./bin/rails db:seed && exec ./bin/rails server"
+    plan: free # 無料プランは一定時間アクセスがないと停止し、次のアクセスで起動に時間がかかる
+    region: singapore
+    healthCheckPath: /up
+    autoDeploy: true # 接続したブランチに push するたびに自動でデプロイ
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: graduation-db
+          property: connectionString
+      - key: SECRET_KEY_BASE # Cookie・セッションの暗号化キー。Render が生成する（config/master.key は不要）
+        generateValue: true
+      - key: RAILS_LOG_TO_STDOUT
+        value: "true"
+      - key: SEED_SAMPLE_DATA # 動作確認用のサンプル会議・メンバー・TODO を作る。不要なら "false"
+        value: "true"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

@@ -242,6 +242,19 @@ PR を出すたび（と `main` への push）に `.github/workflows/ci.yml` が
 | Test (JavaScript) | Vitest。カバレッジをジョブのサマリーに表で表示し、HTML レポートを Artifacts に保存 |
 | Security scan | Brakeman・bundler-audit・importmap audit |
 
+## デプロイ（Render）
+
+リポジトリ直下の `render.yaml`（Blueprint）で、Web サービスと PostgreSQL 18 をまとめて作成します。
+
+1. Render のダッシュボードで **New → Blueprint** を選び、このリポジトリとデプロイするブランチを選ぶ
+2. `ADMIN_EMAIL`・`ADMIN_PASSWORD`（8文字以上）を入力して作成する
+3. デプロイが終わったら、表示された URL（`https://〜.onrender.com`）を開き、入力した管理者でログインする
+
+- 起動時に `db:prepare`（DB の作成・スキーマの読み込み）と `db:seed`（管理者の作成）を自動で実行します
+- 本番では固定のパスワードの管理者は作りません。サンプルデータは `SEED_SAMPLE_DATA=true` のときだけ作ります
+- `SECRET_KEY_BASE` は Render が生成するため、`config/master.key` を登録する必要はありません
+- 本番の DB は1つだけのため、キャッシュ・ジョブ・Action Cable はメモリ上で処理します（このアプリでは未使用）
+
 ## 設計
 
 コントローラー・モデルが大きくならないよう、役割ごとに分けています。
