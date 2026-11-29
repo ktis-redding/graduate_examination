@@ -1,0 +1,9 @@
+<%# 会議ID・開催日と、会議の編集・削除 %>
+<div class="box row bt">
+  <span><span class="sub">会議ID</span> <b><%= meeting.id %></b>　<span class="sub">開催日</span> <b><%= l meeting.held_on %></b></span>
+  <span class="row">
+    <%= link_to "会議を編集", edit_meeting_path(meeting), class: "lk sm" %>
+    <%= button_to "会議を削除", meeting, method: :delete, class: "dg sm",
+          form: { data: { turbo_confirm: "会議「#{meeting.title}」を削除しますか？TODOと参加者の設定もすべて削除されます。" } } %>
+  </span>
+</div>

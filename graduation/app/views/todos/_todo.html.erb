@@ -1,0 +1,11 @@
+<%# TODO 一覧の1行 %>
+<tr class="<%= todo_row_class(todo) %>">
+  <td><b><%= todo.title %></b><small><%= todo.user.name %></small></td>
+  <%= todo_date_cell(todo) %>
+  <td><%= button_to todo_toggle_label(todo), toggle_meeting_todo_path(meeting, todo), method: :patch, class: "sm" %></td>
+  <td>
+    <%= link_to "編集", edit_meeting_todo_path(meeting, todo), class: "lk sm" %>
+    <%= button_to "削除", meeting_todo_path(meeting, todo), method: :delete, class: "dg sm",
+          form: { data: { turbo_confirm: "「#{todo.title}」を削除しますか？" } } %>
+  </td>
+</tr>

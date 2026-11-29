@@ -1,0 +1,5 @@
+<%# 一覧ページ共通の検索フォーム（url: 送信先, query: 入力済みの値, placeholder: 説明） %>
+<%= form_with url: url, method: :get, class: "row", style: "margin:16px 0" do |f| %>
+  <%= f.search_field :q, value: query, placeholder: placeholder, "aria-label": placeholder, style: "flex:1 1 240px;max-width:360px" %>
+  <%= f.submit "検索", name: nil %>
+<% end %>

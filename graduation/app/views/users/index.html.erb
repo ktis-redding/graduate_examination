@@ -1,0 +1,24 @@
+<%# メンバー管理。データは MemberSearch（@search）、1行は users/_user %>
+<% content_for :title, "メンバー管理" %>
+<main>
+  <%= render "shared/flash" %>
+  <%= link_to "← 会議一覧へ戻る", meetings_path, class: "lk" %>
+  <div class="row bt">
+    <div>
+      <h1>メンバー管理</h1>
+      <p class="sub">チーム全体のメンバーを管理します。会議への参加設定は、各会議から行えます。</p>
+    </div>
+    <%= link_to "＋ メンバーを追加", new_user_path, class: "btn pr" %>
+  </div>
+
+  <%= render "shared/search_form", url: users_path, query: @search.query, placeholder: "名前・メールアドレスで検索" %>
+
+  <b>登録メンバー <%= @search.total_count %>人</b>
+  <div class="tw box" style="padding:0;margin:8px 0">
+    <table>
+      <thead><tr><th>名前</th><th>メールアドレス</th><th>操作</th></tr></thead>
+      <tbody><%= render @search.results %></tbody>
+    </table>
+  </div>
+  <p class="sub">全<%= @search.results.size %>人を表示</p>
+</main>

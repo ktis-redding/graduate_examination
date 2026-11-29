@@ -1,0 +1,179 @@
+# CI：PR を出すたび（と main への push）に、テスト・Lint・セキュリティチェックを自動実行する。
+# Rails アプリはリポジトリ直下ではなく graduation/ にあるため、各ジョブはそこで実行する。
+#
+#   lint_ruby  RuboCop
+#   lint_js    ESLint + Prettier
+#   test_ruby  Rails のテスト（PostgreSQL 19）
+#   test_js    Vitest（カバレッジをジョブのサマリーに表示、HTML レポートは Artifacts）
+#   security   Brakeman / bundler-audit / importmap audit
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Actions 画面から手動でも実行できる
+
+# 同じ PR に新しいコミットが push されたら、古い実行は止める
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: graduation
+
+jobs:
+  lint_ruby:
+    name: Lint (Ruby)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RUBOCOP_CACHE_ROOT: tmp/rubocop
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          working-directory: graduation
+          bundler-cache: true
+
+      - name: Prepare RuboCop cache
+        uses: actions/cache@v4
+        env:
+          DEPENDENCIES_HASH: ${{ hashFiles('graduation/.ruby-version', 'graduation/**/.rubocop.yml', 'graduation/Gemfile.lock') }}
+        with:
+          path: graduation/${{ env.RUBOCOP_CACHE_ROOT }}
+          key: rubocop-${{ runner.os }}-${{ env.DEPENDENCIES_HASH }}-${{ github.ref_name == github.event.repository.default_branch && github.run_id || 'default' }}
+          restore-keys: |
+            rubocop-${{ runner.os }}-${{ env.DEPENDENCIES_HASH }}-
+
+      - name: RuboCop
+        run: bin/rubocop -f github
+
+  lint_js:
+    name: Lint (JavaScript)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24 # compose.yml の js サービス（node:24-slim）と同じ
+          cache: npm
+          cache-dependency-path: graduation/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint + Prettier
+        run: npm run lint
+
+  test_ruby:
+    name: Test (Rails)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:19 # compose.yml と同じ版（db/structure.sql は 19 で生成）
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd="pg_isready" --health-interval=10s --health-timeout=5s --health-retries=5
+
+    env:
+      RAILS_ENV: test
+      DB_HOST: localhost # config/database.yml が読む接続先
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+
+    steps:
+      # db/structure.sql の読み込みに psql を使うため、サーバーと同じ 19 のクライアントを入れる
+      - name: Install PostgreSQL 19 client
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends postgresql-client-19 libpq-dev
+          psql --version
+
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          working-directory: graduation
+          bundler-cache: true
+
+      - name: Prepare database and run tests
+        run: bin/rails db:test:prepare test
+
+  test_js:
+    name: Test (JavaScript)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: graduation/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Vitest with coverage
+        run: npm run test:coverage
+
+      - name: Show coverage in job summary
+        if: ${{ !cancelled() }}
+        run: npm run coverage:summary
+
+      - name: Upload HTML coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: graduation/coverage/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  security:
+    name: Security scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          working-directory: graduation
+          bundler-cache: true
+
+      - name: Brakeman (Rails の静的解析)
+        run: bin/brakeman --no-pager
+
+      - name: bundler-audit (gem の既知の脆弱性)
+        run: bin/bundler-audit
+
+      - name: importmap audit (JavaScript パッケージの既知の脆弱性)
+        run: bin/importmap audit

@@ -1,0 +1,14 @@
+<%# 表示中のタブの TODO 一覧（行は todos/_todo） %>
+<p class="sub" style="margin-top:12px"><%= todo_tab_text(board.tab, :order) %></p>
+<div class="tw box" style="padding:0">
+  <table>
+    <thead>
+      <tr><th>TODO / 担当者</th><th><%= todo_tab_text(board.tab, :date_column) %></th><th>状態変更</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      <%= render(partial: "todos/todo", collection: board.todos, locals: { meeting: board.meeting }) ||
+            tag.tr(tag.td(todo_tab_text(board.tab, :empty), colspan: 4, class: "sub")) %>
+    </tbody>
+  </table>
+</div>
+<p class="sub"><%= todo_tab_text(board.tab, :hint) %></p>

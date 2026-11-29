@@ -1,0 +1,7 @@
+<% content_for :title, "TODOを編集" %>
+<main class="narrow">
+  <%= link_to "← #{@meeting.title}に戻る", meeting_path(@meeting), class: "lk" %>
+  <h1>TODOを編集</h1>
+  <p class="sub"><%= @meeting.title %></p>
+  <%= render "form", meeting: @meeting, todo: @todo, participants: @participants %>
+</main>

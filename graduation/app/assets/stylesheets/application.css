@@ -1,0 +1,45 @@
+/* 会議TODO */
+:root{--bg:#F4F7F6;--pn:#fff;--ink:#14302B;--sub:#5B6E69;--ln:#D9E3E0;--ac:#0A7D63;--ai:#fff;--so:#E7F1EE;--dg:#C62828;--bd:#7D8F8A;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0E1A18;--pn:#15251F;--ink:#E6F0ED;--sub:#9DB2AC;--ln:#25403A;--ac:#4FCBA7;--ai:#06241B;--so:#1B332D;--dg:#FF7B72;--bd:#6E8982;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+a{color:var(--ac)}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;background:var(--pn);border-bottom:1px solid var(--ln);padding:8px 20px}
+.logo{color:var(--ac);font-weight:700;letter-spacing:.04em;text-decoration:none}
+.hd nav{display:flex;gap:4px;flex:1}
+.nv{border-bottom:2px solid transparent;padding:8px 10px;color:var(--sub);text-decoration:none}
+.nv.on{color:var(--ac);border-color:var(--ac);font-weight:700}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+main.narrow{max-width:480px}
+h1{font-size:26px;margin:0}h2{font-size:15px;margin:0 0 4px}h3{font-size:18px;margin:6px 0}
+.sub{color:var(--sub);font-size:13px;margin:2px 0}
+.eb{color:var(--ac);font-size:12px;font-weight:700;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bt{justify-content:space-between}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;min-height:44px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--bd);border-radius:8px;background:var(--pn);cursor:pointer;text-decoration:none;color:inherit}
+.pr{background:var(--ac);border-color:var(--ac);color:var(--ai);font-weight:700}
+.lk{border:0;background:none;color:var(--ac);padding:8px 0;font-weight:700;text-decoration:none;min-height:0}
+.sm{min-height:36px;padding:4px 10px;font-size:13px}
+.dg{color:var(--dg);border:0;background:none}
+.button_to{display:inline}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.box{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin:12px 0}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ly{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:860px){.ly{grid-template-columns:1fr 280px}}
+.tabs{display:inline-flex;background:var(--so);border-radius:10px;padding:4px;margin:12px 0}
+.tabs a{min-width:110px;text-align:center;padding:8px 16px;border-radius:8px;text-decoration:none;color:inherit}
+.tabs a.on{background:var(--pn);font-weight:700;color:var(--ac)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--ln);vertical-align:middle}th{font-size:12px;color:var(--sub);font-weight:500;background:var(--so)}
+td small{display:block;color:var(--sub)}
+.od td:first-child{box-shadow:inset 3px 0 0 var(--dg)}.late{color:var(--dg);font-weight:700}
+.pl{list-style:none;margin:0;padding:0}.pl li{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--ln)}
+.fl{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+.form input,.form select,.form textarea{width:100%}
+.er{color:var(--dg);font-size:13px;margin:8px 0 0}
+.errs{color:var(--dg);background:var(--so);border-radius:8px;padding:8px 12px 8px 28px;margin:12px 0}
+.msg{background:var(--so);border-radius:8px;padding:8px 12px;margin:12px 0}
+.msg.alert{color:var(--dg)}
+.tag{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--ln);border-radius:6px;padding:0 6px}

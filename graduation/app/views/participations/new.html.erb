@@ -1,0 +1,22 @@
+<% content_for :title, "参加者を追加" %>
+<main class="narrow">
+  <%= link_to "← #{@meeting.title}に戻る", meeting_path(@meeting), class: "lk" %>
+  <h1>参加者を追加</h1>
+  <p class="sub"><%= @meeting.title %></p>
+  <% if @candidates.empty? %>
+    <div class="box" style="margin-top:16px">
+      <p class="sub">追加できるメンバーがいません。メンバー管理で登録してください。</p>
+      <%= link_to "メンバー管理へ", users_path, class: "btn pr" %>
+    </div>
+  <% else %>
+    <%= form_with model: [ @meeting, @participation ], class: "box form", style: "margin-top:16px" do |f| %>
+      <%= render "shared/errors", record: @participation %>
+      <%= f.label :user_id, "メンバー *", class: "fl", style: "margin-top:0" %>
+      <%= f.collection_select :user_id, @candidates, :id, :name, {}, required: true %>
+      <div class="row" style="justify-content:flex-end;margin-top:16px">
+        <%= link_to "キャンセル", meeting_path(@meeting), class: "btn" %>
+        <%= f.submit "追加する", class: "pr" %>
+      </div>
+    <% end %>
+  <% end %>
+</main>

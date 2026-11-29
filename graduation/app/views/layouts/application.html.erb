@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title><%= content_for(:title) ? "#{content_for(:title)} | 会議TODO" : "会議TODO" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="会議TODO">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="hd">
+      <%= link_to "MEETING / TODO", root_path, class: "logo" %>
+      <% if logged_in? %>
+        <nav aria-label="メインメニュー">
+          <%= link_to "会議一覧", meetings_path, class: ["nv", ("on" if controller_name.in?(%w[meetings todos participations]))] %>
+          <%= link_to "メンバー管理", users_path, class: ["nv", ("on" if controller_name == "users")] %>
+        </nav>
+        <span><%= current_user.name %></span>
+        <%= link_to "パスワード変更", edit_password_path, class: "lk sm" %>
+        <%= button_to "ログアウト", session_path, method: :delete, class: "sm" %>
+      <% else %>
+        <span class="sub">会議の決定を、次の行動へ。</span>
+      <% end %>
+    </header>
+    <%= yield %>
+  </body>
+</html>

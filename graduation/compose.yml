@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:19 # Dockerfile.dev の PG_MAJOR と合わせる
+    restart: always
+    environment:
+      TZ: Asia/Tokyo
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgresql_data:/var/lib/postgresql
+    ports:
+      - 5432:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d myapp_development -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: bash -c "bundle install && bundle exec rails db:prepare && rm -f tmp/pids/server.pid && ./bin/dev -b 0.0.0.0"
+    tty: true
+    stdin_open: true
+    volumes:
+      - .:/app
+    environment:
+      TZ: Asia/Tokyo
+      DB_HOST: db
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+    ports:
+      - "3000:3000"
+    user: "1000:1000"
+    depends_on:
+      db:
+        condition: service_healthy
+  # JavaScript テスト用（Vitest）。`docker compose up` では起動せず、必要な時だけ使う:
+  #   docker compose run --rm js npm install
+  #   docker compose run --rm js npm test
+  js:
+    image: node:24-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    user: "1000:1000"
+    profiles: ["tools"]
+    command: npm test
+volumes:
+  postgresql_data:

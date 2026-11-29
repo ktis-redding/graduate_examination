@@ -1,0 +1,7 @@
+<%# 未達成 / 達成 のタブ %>
+<nav class="tabs" aria-label="表示切り替え">
+  <% { "open" => "未達成", "done" => "達成" }.each do |tab, label| %>
+    <% current = board.tab == tab %>
+    <%= link_to label, meeting_path(board.meeting, tab: tab), class: ("on" if current), "aria-current": ("page" if current) %>
+  <% end %>
+</nav>

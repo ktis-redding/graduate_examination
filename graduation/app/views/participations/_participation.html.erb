@@ -1,0 +1,7 @@
+<%# 参加者1人分（外すボタン付き） %>
+<li>
+  <span><%= participation.user.name %></span>
+  <%= button_to "外す", meeting_participation_path(meeting, participation), method: :delete, class: "sm dg",
+        "aria-label": "#{participation.user.name}を外す",
+        form: { data: { turbo_confirm: "「#{participation.user.name}」を外しますか？この会議での担当TODOも一緒に削除されます。" } } %>
+</li>

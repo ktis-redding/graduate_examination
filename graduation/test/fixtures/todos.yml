@@ -1,0 +1,24 @@
+teirei_tanaka_open:
+  meeting: teirei
+  user: tanaka
+  title: ユーザーヒアリングの質問項目を整理する
+  due_on: <%= Date.current + 3 %>
+
+teirei_tanaka_overdue:
+  meeting: teirei
+  user: tanaka
+  title: リリースノートの下書きを作成する
+  due_on: <%= Date.current - 1 %>
+
+teirei_sato_done:
+  meeting: teirei
+  user: sato
+  title: 開発スケジュールを共有する
+  due_on: <%= Date.current - 5 %>
+  completed_at: <%= 4.days.ago.to_fs(:db) %>
+
+review_tanaka_open:
+  meeting: review
+  user: tanaka
+  title: デザイン案を3点に絞り込む
+  due_on: <%= Date.current + 5 %>

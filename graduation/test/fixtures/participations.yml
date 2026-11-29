@@ -1,0 +1,11 @@
+teirei_tanaka:
+  meeting: teirei
+  user: tanaka
+
+teirei_sato:
+  meeting: teirei
+  user: sato
+
+review_tanaka:
+  meeting: review
+  user: tanaka
