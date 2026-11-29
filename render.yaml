@@ -2,7 +2,7 @@
 # Render のダッシュボードで「New → Blueprint」からこのリポジトリを選ぶと、
 # Web サービスと PostgreSQL がまとめて作成される。
 #
-# 管理者は db:seed が admin@example / admin で作成する（db/seeds.rb）。
+# 管理者は db:seed が admin@example.com / admin で作成する（db/seeds.rb）。
 
 databases:
   - name: graduation-db

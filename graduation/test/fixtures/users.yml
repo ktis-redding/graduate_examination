@@ -1,7 +1,7 @@
 # ログインできるのは admin だけ（パスワード: admin）
 admin:
   name: 管理者
-  email: admin@example
+  email: admin@example.com
   password_digest: <%= BCrypt::Password.create("admin", cost: BCrypt::Engine::MIN_COST) %>
 
 tanaka:

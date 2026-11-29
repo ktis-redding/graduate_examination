@@ -1,16 +1,16 @@
 # 初期データ（何度実行しても重複しない）
 #   bin/rails db:seed
 #
-# 管理者 admin@example / admin を作る（開発・本番共通）。
+# 管理者 admin@example.com / admin を作る（開発・本番共通）。
 # サンプルデータは開発では常に、本番では SEED_SAMPLE_DATA=true のときだけ作る。
 
-admin_email = "admin@example"
+admin_email = "admin@example.com"
 admin_password = "admin"
 
 unless User.exists?(email: admin_email)
-  # 以前の管理者（admin@example.com、または本番で ADMIN_EMAIL に設定した管理者）がいれば、
+  # 以前の管理者（admin@example、または本番で ADMIN_EMAIL に設定した管理者）がいれば、
   # 新しいメールアドレスとパスワードに変更して引き継ぐ（会議の参加・TODO の担当もそのまま）
-  old_emails = [ "admin@example.com", ENV["ADMIN_EMAIL"] ].compact_blank.map { |e| e.strip.downcase }
+  old_emails = [ "admin@example", ENV["ADMIN_EMAIL"] ].compact_blank.map { |e| e.strip.downcase }
   previous = User.where(email: old_emails).where.not(password_digest: nil).first
   if previous
     previous.update!(email: admin_email, password: admin_password)
